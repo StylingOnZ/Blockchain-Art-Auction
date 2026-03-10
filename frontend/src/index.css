@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ======================
+   RESET
+====================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ======================
+   BODY – TEAL / CYAN BACKGROUND
+   (KHÔNG TRẮNG – KHÔNG ĐEN)
+====================== */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+
+  background: linear-gradient(
+    135deg,
+    #ecfeff 0%,   /* cyan very light */
+    #dbeafe 35%,  /* blue light */
+    #e0f2f1 70%,  /* teal light */
+    #f0fdfa 100%  /* mint */
+  );
+
+  color: #0f172a;
+  min-height: 100vh;
+}
+
+/* ======================
+   CODE FONT
+====================== */
+code {
+  font-family: 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+}
+
+/* ======================
+   COMPONENTS
+====================== */
+@layer components {
+  /* PRIMARY BUTTON – TEAL */
+  .btn-primary {
+    @apply bg-teal-600 hover:bg-teal-700 text-white font-semibold
+      py-2.5 px-6 rounded-xl transition-all duration-200
+      shadow-md hover:shadow-xl
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* SECONDARY BUTTON */
+  .btn-secondary {
+    @apply bg-white/70 border border-teal-200 hover:bg-teal-50
+      text-slate-800 font-medium py-2.5 px-6 rounded-xl
+      transition-all duration-200 shadow-sm;
+  }
+
+  /* CARD – GLASS + FLOAT */
+  .card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow:
+      0 10px 30px rgba(15, 23, 42, 0.08);
+    transition: all 0.25s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 20px 45px rgba(15, 23, 42, 0.12);
+  }
+
+  /* INPUT */
+  .input-field {
+    @apply w-full px-4 py-2.5
+      border border-teal-200 rounded-xl
+      bg-white/80
+      focus:outline-none
+      focus:ring-2 focus:ring-teal-500
+      focus:border-transparent;
+  }
+}
+
+/* ======================
+   ANIMATIONS
+====================== */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out both;
+}
+
+/* ======================
+   SCROLLBAR – TEAL STYLE
+====================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5eead4;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2dd4bf;
+}
+
+/* ======================
+   HEADER – GLASS BAR
+====================== */
+header {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* ======================
+   FOOTER – DARK TEAL
+====================== */
+footer {
+  background: linear-gradient(
+    135deg,
+    #042f2e,
+    #022c22
+  );
+}
